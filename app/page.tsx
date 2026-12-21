@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import HeroScene from "@/components/HeroScene";
+import HeroVideo from "@/components/HeroVideo";
 import LiveFeed from "@/components/LiveFeed";
 import StoreButton from "@/components/StoreButton";
 import WaitlistForm from "@/components/WaitlistForm";
@@ -46,7 +46,7 @@ export default function Home() {
     <>
       {/* ── Hero ───────────────────────────────────────── */}
       <section className="hero">
-        <HeroScene />
+        <HeroVideo />
         <div className="hero-shade" />
         <div className="hero-copy">
           <p className="kicker"><b />Coming soon to iPhone</p>
