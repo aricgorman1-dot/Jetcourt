@@ -173,6 +173,10 @@ figcaption { margin-top: 10px; font-size: .78rem; font-weight: 700; letter-spaci
 .split > div:has(.faq), .split > .faq { align-self: start; }
 .sub { font-size: 1.05rem; letter-spacing: .14em; color: var(--gold); margin: 2.6rem 0 .8rem; font-style: normal; font-weight: 800; }
 .contact { margin-top: 3rem; padding: 6px 24px 14px; border-left: 4px solid var(--gold); background: var(--panel); }
+.confirm { margin: 1.6rem 0; padding: 14px 18px; border: 1px dashed var(--gold); border-radius: 10px; background: rgba(255,206,89,.07); font-size: .92rem; color: var(--muted); }
+.confirm ul { margin: .5em 0 0; padding-left: 1.2em; }
+.confirm li { margin-bottom: .35em; }
+.faq summary { min-height: 44px; }
 .prose h3 { font-style: normal; text-transform: none; font-size: 1.2rem; margin: 1.6em 0 .4em; }
 .prose h1 { margin-top: .3em; }
 .prose ul { color: var(--muted); padding-left: 1.2em; }
