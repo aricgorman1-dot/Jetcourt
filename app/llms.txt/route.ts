@@ -1,0 +1,37 @@
+import { site, faqs } from "@/lib/site";
+import { getUpdates } from "@/lib/updates";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  const text = `# JetCourt
+
+> ${site.description}
+
+## Key facts
+- Type: sports video game, seven-a-side (7v7) aerial team sport
+- Platform: iPhone, played in landscape
+- Status: coming soon to the App Store (not yet released)
+- Planned price: US$${site.price}, one-time purchase, no ads
+- Play: offline against the computer, no account required
+- Scoring: two outside gates worth 2 points each, one high center gate worth 3 points
+- Match length: two halves of about three minutes, penalty shootout if tied
+- Modes: single match, cup, guided tutorial, penalty practice as shooter or keeper
+- Clubs: six, including Port Azure and Ember Coast
+- Difficulty: Rookie, Club, Elite
+- Support: ${site.supportEmail}
+
+## Pages
+- [Home](${site.url}/): overview, gameplay, waitlist
+- [Updates](${site.url}/updates): news and release notes
+- [Support](${site.url}/support): controls, saves, sharing
+- [Privacy](${site.url}/privacy): privacy policy
+
+## Questions and answers
+${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
+
+## Latest updates
+${getUpdates().map((u) => `- [${u.title}](${site.url}/updates/${u.slug}) (${u.date.slice(0, 10)}): ${u.summary}`).join("\n")}
+`;
+  return new Response(text, { headers: { "content-type": "text/plain; charset=utf-8" } });
+}
