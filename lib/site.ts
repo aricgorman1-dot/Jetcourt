@@ -8,6 +8,8 @@ export const site = {
   // Set this to the live listing URL on launch day. While it is null the site
   // shows "Coming soon to the App Store" and the waitlist.
   appStoreUrl: null as string | null,
+  /** Build 16: the direct Reels button. Set to false if it is deferred; the support and privacy pages then drop the direct-transfer wording. */
+  directReels: true,
   price: "3.99",
   priceCurrency: "USD",
   hashtag: "JetCourt",

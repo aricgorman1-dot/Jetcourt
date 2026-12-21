@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Player support",
-  description: "Help with JetCourt on iPhone: controls, penalties, saved matches, goal replays, sharing to Messages and other apps, and privacy.",
+  description: "Help with JetCourt on iPhone: controls, penalties, saved matches, sharing a goal clip to Messages and other apps, and privacy.",
   alternates: { canonical: "/support" },
 };
 
@@ -34,19 +34,19 @@ const groups: { title: string; items: [string, string[]][] }[] = [
   {
     title: "Replays and sharing",
     items: [
-      ["How do I save a result or goal?", [
-        "At full time, tap Share result, then Share image for your scorecard. If a goal replay is available, tap Share goal. Save or share the silent video before starting another match.",
-        "Use Messages for a draft with editable text. For an option marked via iOS, choose the named app in the iPhone share sheet. More apps & Save Video opens the same sheet with just the video. Use Copy caption to paste your result separately.",
+      ["How do I share a goal?", [
+        "Score a goal in open play and finish the match. If JetCourt captured a replay, tap Share goal at full time. Share or save it before starting your next match. Shootout goals don’t qualify. The clip shows the JetCourt name and final score. It includes stadium sounds and game effects when game sound is on.",
       ]],
-      ["What does the Reels option do to my clipboard?", [
-        "If a direct Reels option appears, opening it replaces your clipboard with the video. JetCourt asks before it does this. The video expires from the clipboard in five minutes and your previous copy is lost. This option does not include a caption. Review the clip inside the receiving app before posting.",
+      ["How do I choose an app?", [
+        "Choose Messages for a video and an editable caption. A button marked via iOS opens the iPhone share sheet. Pick your app there. If it’s missing, use More apps & Save Video, save to Photos and select the clip inside the other app. If your device is low on storage, free up space and try again.",
       ]],
-      ["Why is Facebook or another app missing?", [
-        "The iPhone share sheet lists only apps that are installed and able to receive the image or video. If Facebook is missing, the app is not installed or has been offloaded. Install it or restore it from the App Store, open it once and sign in, then share again.",
-        "You can also choose Save Image or Save Video and upload from Photos in the app of your choice.",
-      ]],
-      ["Why is a replay or caption missing?", [
-        "A replay needs an eligible open-play goal by your team and enough recorded play leading up to it. Penalty shootouts do not qualify. You can still share a scorecard. The caption is separate. Tap Copy caption to put it on the clipboard.",
+      ...(site.directReels ? [["What happens when I tap Reels?", [
+        "A direct Reels button replaces the contents of your clipboard with the video and opens the other app to prepare a draft. The clipboard transfer expires in five minutes, and your previous copy is lost. Review your clip before posting. If you want to keep your clipboard, choose More apps & Save Video instead.",
+      ]] as [string, string[]]] : []),
+      ["Where is the caption?", [
+        site.directReels
+          ? "Tap Copy caption to copy “Watch my goal in JetCourt! 🧹💯🏆”. Direct Reels shares send only the video, and the transfer replaces your clipboard. You can type your own caption in the editor."
+          : "Tap Copy caption to copy “Watch my goal in JetCourt! 🧹💯🏆”. The iPhone share sheet receives only the video. You can paste the caption or type your own in the other app.",
       ]],
       ["Does JetCourt record my screen?", [
         "No. The game recreates replays from rider and ball movement. Nothing posts automatically. If you save to Photos, iOS may ask for permission to add media. Read the privacy policy on this site or open More, then Credits & Privacy, then Privacy in the game.",
@@ -69,8 +69,12 @@ export default function Support() {
         <h1>Player <em>support.</em></h1>
         <p className="lede">Hold your iPhone sideways. Select Tutorial on the home screen to practice before your first match.</p>
         <ConfirmNote items={[
+          "Build 16 wording: describes the private iPhone test version. Check every sharing answer against the final store build.",
+          site.directReels
+            ? "Direct Reels: shown. If the button is deferred, one switch removes the Reels answer and the direct-transfer wording on both pages."
+            : "Direct Reels: hidden, because the button is marked as deferred.",
+          "Removed: the answer about installing or restoring a missing Facebook app. The new text sends players to More apps & Save Video instead.",
           "Support mailbox: support@jetcourt.com forwards to you, but a real send and reply has not been tested.",
-          "Facebook wording: confirm that installing or restoring the app is the only fix you want to state.",
         ]} />
         {groups.map((g) => (
           <div key={g.title} className="faq-group">
