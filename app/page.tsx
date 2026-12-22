@@ -155,7 +155,7 @@ export default function Home() {
         <div className="wrap">
           <p className="kicker reveal"><b />Gameplay</p>
           <h2 className="reveal">Watch it <em>move.</em></h2>
-          <p className="reveal narrow">Real matches, played on the game&rsquo;s own touch controls.</p>
+          <p className="reveal narrow">Filmed in the game, under the stadium lights. Some shots use a broadcast camera.</p>
           <ClipReel />
           <div className="gallery">
             {shots.map((s, i) => (

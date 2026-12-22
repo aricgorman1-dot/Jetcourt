@@ -2,15 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 
 const clips = [
-  { id: "far-gate", title: "Far gate", club: "Port Azure", kind: "Goal" },
-  { id: "denial", title: "High gate denial", club: "Eclipse United", kind: "Save" },
-  { id: "breakaway", title: "Breakaway", club: "Glacier City", kind: "Goal" },
-  { id: "steal", title: "Midair steal", club: "Eclipse United", kind: "Defense" },
-  { id: "sprint", title: "Near gate sprint", club: "Ember Coast", kind: "Goal" },
-  { id: "miss", title: "The one that got away", club: "Volt Union", kind: "Near miss" },
+  { id: "phone-view", title: "Two quick goals", club: "Port Azure", kind: "Phone view" },
+  { id: "one-touch", title: "One-touch finish", club: "Ember Coast", kind: "Goal" },
+  { id: "keeper-save", title: "Denied at the gate", club: "Eclipse United", kind: "Save" },
+  { id: "long-range", title: "From 77 meters", club: "Glacier City", kind: "Goal" },
+  { id: "collision", title: "Midair collision", club: "Volt Union", kind: "Contact" },
+  { id: "pass-and-move", title: "Pass and move", club: "Orchid Drift", kind: "Goal" },
 ];
 
-/** Real match footage on a tilting phone. Each clip hands over to the next. */
+/** Game footage on a tilting phone. Each clip hands over to the next. */
 export default function ClipReel() {
   const [on, setOn] = useState(0);
   const [seen, setSeen] = useState(false);
@@ -46,7 +46,7 @@ export default function ClipReel() {
         <div className="phone">
           <video
             key={c.id} ref={vid} poster={`/media/clips/${c.id}.jpg`} src={seen ? `/media/clips/${c.id}.mp4` : undefined}
-            muted playsInline controls={false} preload="metadata" aria-label={`${c.club}, ${c.title}. JetCourt match footage.`}
+            muted playsInline controls={false} preload="metadata" aria-label={`${c.club}, ${c.title}. JetCourt game footage.`}
             onClick={(e) => { const v = e.currentTarget; if (v.paused) v.play(); else v.pause(); }}
             onTimeUpdate={(e) => { const v = e.currentTarget; if (bar.current && v.duration) bar.current.style.transform = `scaleX(${v.currentTime / v.duration})`; }}
             onEnded={() => setOn((on + 1) % clips.length)}

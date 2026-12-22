@@ -294,6 +294,8 @@ figcaption { margin-top: 10px; font-size: .78rem; font-weight: 700; letter-spaci
 @keyframes wipe { 0% { transform: translateX(-130%) skewX(-14deg); } 45%, 50% { transform: translateX(0) skewX(-14deg); } 100% { transform: translateX(130%) skewX(-14deg); } }
 
 @media (max-width: 900px), (max-aspect-ratio: 11/10) {
+  .hero-canvas { background-position: 14% 50%; }
+  .hero-canvas video { object-position: 40% 50%; }
   .hero { align-items: flex-end; }
   .hero-focus { inset: 72px 4% auto; width: auto; height: 36svh; }
   .hero-copy { padding: 44svh 0 34px; }
