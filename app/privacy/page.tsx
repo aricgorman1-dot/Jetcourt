@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ConfirmNote from "@/components/ConfirmNote";
+import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,11 +12,14 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <section className="band page">
-      <div className="wrap narrow-wrap prose">
+    <>
+      <PageHero shot="lock">
         <p className="kicker"><b />JetCourt</p>
         <h1>Privacy <em>policy.</em></h1>
         <p className="fine">Last updated 21 December 2026 · Need help with the game? See <Link href="/support">player support</Link>.</p>
+      </PageHero>
+      <section className="band glass body" data-shot="lock">
+      <div className="wrap narrow-wrap prose sheet">
         <ConfirmNote items={[
           "Build 16 wording: the game sections describe the private iPhone test version. Check them against the final store build.",
           site.directReels
@@ -62,6 +66,7 @@ export default function Privacy() {
         <h2 className="sub">Privacy questions</h2>
         <p>For help with your data, email <a href={`mailto:${site.supportEmail}`}><strong>{site.supportEmail}</strong></a>. Include only what we need to answer your question.</p>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

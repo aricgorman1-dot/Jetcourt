@@ -1,21 +1,21 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 
-/** Real match footage behind the hero. Muted loop; shows the poster only when reduced motion is on. */
+/** Holds the hero while the 3D stadium loads, and plays the goal replay instead where 3D is not available. */
 export default function HeroVideo() {
-  const ref = useRef<HTMLVideoElement>(null);
+  const [play, setPlay] = useState(false);
   useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => { if (mq.matches) v.pause(); else v.play().catch(() => {}); };
+    const root = document.documentElement;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setPlay(root.dataset.stage === "off" && !still.matches);
     sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    const mo = new MutationObserver(sync);
+    mo.observe(root, { attributes: true, attributeFilter: ["data-stage"] });
+    return () => mo.disconnect();
   }, []);
   return (
     <div className="hero-canvas" aria-hidden="true">
-      <video ref={ref} src="/media/hero.mp4" poster="/media/hero-poster.jpg" muted loop playsInline preload="auto" tabIndex={-1} />
+      {play && <video src="/media/hero.mp4" poster="/media/hero-poster.jpg" muted autoPlay loop playsInline tabIndex={-1} />}
     </div>
   );
 }

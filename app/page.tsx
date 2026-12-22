@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import HeroVideo from "@/components/HeroVideo";
+import ClipReel from "@/components/ClipReel";
+import ClubPicker from "@/components/ClubPicker";
 import LiveFeed from "@/components/LiveFeed";
+import PenaltyGame from "@/components/PenaltyGame";
 import StoreButton from "@/components/StoreButton";
 import WaitlistForm from "@/components/WaitlistForm";
 import { faqs, site, socials } from "@/lib/site";
@@ -34,7 +37,7 @@ const faqLd = {
 };
 
 const shots = [
-  { src: "/media/01-match.webp", alt: "Wide view of a JetCourt stadium match with riders spread across the pitch", cap: "Stadium match" },
+  { src: "/media/02-attack.webp", alt: "A rider attacking the gates with defenders closing in", cap: "On the attack" },
   { src: "/media/03-keeper.webp", alt: "A keeper guarding the three gates during penalty practice", cap: "Keeper practice" },
   { src: "/media/04-kickoff.webp", alt: "The pre-match guide showing Port Azure against Ember Coast", cap: "Kick off" },
   { src: "/media/05-home.webp", alt: "The JetCourt home menu with a rider holding the ball", cap: "Pick your club" },
@@ -45,9 +48,10 @@ export default function Home() {
   return (
     <>
       {/* ── Hero ───────────────────────────────────────── */}
-      <section className="hero">
+      <section className="hero" data-shot="hero">
         <HeroVideo />
         <div className="hero-shade" />
+        <div className="hero-focus" data-focus />
         <div className="hero-copy">
           <p className="kicker"><b />Coming soon to iPhone</p>
           <h1>
@@ -71,8 +75,12 @@ export default function Home() {
         <a className="scroll-cue" href="#game" aria-label="Scroll to the game"><i /></a>
       </section>
 
+      <div className="ticker" aria-hidden="true">
+        <div>{[0, 1].map((k) => <span key={k}>{["Fly", "Pass", "Sprint", "Steal", "Shoot", "Score", "Fly", "Pass", "Sprint", "Steal", "Shoot", "Score"].map((w, i) => <b key={i}>{w}</b>)}</span>)}</div>
+      </div>
+
       {/* ── What it is ─────────────────────────────────── */}
-      <section id="game" className="band">
+      <section id="game" className="band tall" data-shot="gates">
         <div className="wrap split">
           <div className="reveal">
             <p className="kicker"><b />The game</p>
@@ -86,22 +94,40 @@ export default function Home() {
               it.
             </p>
           </div>
-          <div className="gates reveal" role="img" aria-label="Diagram of the three gates: two outside gates worth two points each and a high center gate worth three points">
-            <svg viewBox="0 0 520 360" aria-hidden="true">
-              <path className="arc" d="M40 330 C 150 300, 215 150, 260 88" />
-              <g className="gate"><line x1="110" y1="340" x2="110" y2="225" /><polygon points="110,140 140,152 152,182 140,212 110,224 80,212 68,182 80,152" /><text x="110" y="194">2</text></g>
-              <g className="gate high"><line x1="260" y1="340" x2="260" y2="128" /><polygon points="260,48 288,60 300,88 288,116 260,128 232,116 220,88 232,60" /><text x="260" y="100">3</text></g>
-              <g className="gate"><line x1="410" y1="340" x2="410" y2="225" /><polygon points="410,140 440,152 452,182 440,212 410,224 380,212 368,182 380,152" /><text x="410" y="194">2</text></g>
-              <circle className="core" r="9"><animateMotion dur="3.2s" repeatCount="indefinite" path="M40 330 C 150 300, 215 150, 260 88" keyPoints="0;1;1" keyTimes="0;0.7;1" calcMode="spline" keySplines=".3 0 .3 1;0 0 1 1" /></circle>
-              <line className="turf" x1="20" y1="340" x2="500" y2="340" />
-            </svg>
-            <p className="gates-cap"><strong>Outside gates score two.</strong> The high gate scores three.</p>
+          <div className="arena">
+            <div className="window" data-focus>
+              <div className="gates" role="img" aria-label="Diagram of the three gates: two outside gates worth two points each and a high center gate worth three points">
+                <svg viewBox="0 0 520 360" aria-hidden="true">
+                  <path className="arc" d="M40 330 C 150 300, 215 150, 260 88" />
+                  <g className="gate"><line x1="110" y1="340" x2="110" y2="225" /><polygon points="110,140 140,152 152,182 140,212 110,224 80,212 68,182 80,152" /><text x="110" y="194">2</text></g>
+                  <g className="gate high"><line x1="260" y1="340" x2="260" y2="128" /><polygon points="260,48 288,60 300,88 288,116 260,128 232,116 220,88 232,60" /><text x="260" y="100">3</text></g>
+                  <g className="gate"><line x1="410" y1="340" x2="410" y2="225" /><polygon points="410,140 440,152 452,182 440,212 410,224 380,212 368,182 380,152" /><text x="410" y="194">2</text></g>
+                  <circle className="core" r="9"><animateMotion dur="3.2s" repeatCount="indefinite" path="M40 330 C 150 300, 215 150, 260 88" keyPoints="0;1;1" keyTimes="0;0.7;1" calcMode="spline" keySplines=".3 0 .3 1;0 0 1 1" /></circle>
+                  <line className="turf" x1="20" y1="340" x2="500" y2="340" />
+                </svg>
+                <p className="gates-cap"><strong>Outside gates score two.</strong> The high gate scores three.</p>
+              </div>
+            </div>
+            <PenaltyGame />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Clubs ──────────────────────────────────────── */}
+      <section id="clubs" className="band tall flip" data-shot="club">
+        <div className="wrap split">
+          <div className="window" data-focus />
+          <div className="reveal">
+            <p className="kicker"><b />Six clubs</p>
+            <h2>Whose colors <em>are you flying?</em></h2>
+            <p>Tap a badge. The kit, the broom and the crowd all change with it. In the game, any club can ride any broom.</p>
+            <ClubPicker />
           </div>
         </div>
       </section>
 
       {/* ── Features ───────────────────────────────────── */}
-      <section className="band dark">
+      <section className="band glass" data-shot="chase">
         <div className="wrap">
           <p className="kicker reveal"><b />How it plays</p>
           <h2 className="reveal">Three buttons. <em>A lot of decisions.</em></h2>
@@ -125,22 +151,12 @@ export default function Home() {
       </section>
 
       {/* ── Gameplay media ─────────────────────────────── */}
-      <section id="gameplay" className="band">
+      <section id="gameplay" className="band glass" data-shot="flock">
         <div className="wrap">
           <p className="kicker reveal"><b />Gameplay</p>
           <h2 className="reveal">Watch it <em>move.</em></h2>
-          <div className="media-lead reveal">
-            <figure>
-              <video autoPlay muted loop playsInline preload="metadata" poster="/media/goal-poster.jpg" aria-label="Replay of a Port Azure goal in JetCourt">
-                <source src="/media/goal.mp4" type="video/mp4" />
-              </video>
-              <figcaption>Goal replay · Port Azure</figcaption>
-            </figure>
-            <figure>
-              <Image src="/media/02-attack.webp" width={1800} height={828} sizes="(max-width: 900px) 100vw, 50vw" alt="A rider attacking the gates with defenders closing in" />
-              <figcaption>On the attack</figcaption>
-            </figure>
-          </div>
+          <p className="reveal narrow">Real matches, played on the game&rsquo;s own touch controls.</p>
+          <ClipReel />
           <div className="gallery">
             {shots.map((s, i) => (
               <figure key={s.src} className="reveal" style={{ transitionDelay: `${i * 70}ms` }}>
@@ -153,7 +169,7 @@ export default function Home() {
       </section>
 
       {/* ── Live feed ──────────────────────────────────── */}
-      <section id="updates" className="band dark">
+      <section id="updates" className="band tall" data-shot="screen">
         <div className="wrap split feed-split">
           <div className="reveal">
             <p className="kicker"><b />Updates</p>
@@ -161,12 +177,12 @@ export default function Home() {
             <p>Release news, new features and how-to-play notes, posted here first.</p>
             <Link className="text-link" href="/updates">All updates →</Link>
           </div>
-          <div className="reveal"><LiveFeed updates={updates} limit={4} /></div>
+          <div className="reveal"><div className="window short" data-focus /><LiveFeed updates={updates} limit={3} /></div>
         </div>
       </section>
 
       {/* ── Community ──────────────────────────────────── */}
-      <section id="community" className="band">
+      <section id="community" className="band glass" data-shot="crowd">
         <div className="wrap">
           <p className="kicker reveal"><b />Community</p>
           <h2 className="reveal">What people are saying about <em>JetCourt.</em></h2>
@@ -189,7 +205,7 @@ export default function Home() {
       </section>
 
       {/* ── Waitlist ───────────────────────────────────── */}
-      <section id="waitlist" className="band waitlist">
+      <section id="waitlist" className="band waitlist" data-shot="through">
         <div className="wrap reveal">
           <Image className="app-icon" src="/media/icon.webp" width={112} height={112} alt="JetCourt app icon" />
           <p className="kicker center"><b />Coming soon to the App Store</p>
@@ -203,7 +219,7 @@ export default function Home() {
       </section>
 
       {/* ── FAQ ────────────────────────────────────────── */}
-      <section id="faq" className="band dark">
+      <section id="faq" className="band glass" data-shot="sky">
         <div className="wrap split">
           <div className="reveal">
             <p className="kicker"><b />Questions</p>

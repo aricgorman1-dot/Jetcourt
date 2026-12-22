@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Saira, Noto_Sans } from "next/font/google";
 import { Header, Footer } from "@/components/Chrome";
 import Reveal from "@/components/Reveal";
+import Stage from "@/components/Stage";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -50,11 +51,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
+        <Stage />
         <Header />
         <main id="main">{children}</main>
         <Footer />
         <Reveal />
-        <noscript><style>{`.reveal{opacity:1!important;transform:none!important}`}</style></noscript>
+        <noscript><style>{`.reveal,.page-hero-copy>*{opacity:1!important;transform:none!important}`}</style></noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       </body>
     </html>

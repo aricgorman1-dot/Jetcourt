@@ -1,11 +1,13 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /** Adds .in to every .reveal element as it scrolls into view. */
 export default function Reveal() {
+  const path = usePathname();
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>(".reveal");
+    const els = document.querySelectorAll<HTMLElement>(".reveal:not(.in)");
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -19,6 +21,6 @@ export default function Reveal() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [path]);
   return null;
 }

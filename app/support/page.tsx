@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ConfirmNote from "@/components/ConfirmNote";
+import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -63,11 +64,14 @@ const ld = {
 
 export default function Support() {
   return (
-    <section className="band page">
-      <div className="wrap narrow-wrap">
+    <>
+      <PageHero shot="keeper">
         <p className="kicker"><b />JetCourt · iPhone</p>
         <h1>Player <em>support.</em></h1>
         <p className="lede">Hold your iPhone sideways. Select Tutorial on the home screen to practice before your first match.</p>
+      </PageHero>
+      <section className="band glass body" data-shot="broom">
+      <div className="wrap narrow-wrap sheet">
         <ConfirmNote items={[
           "Build 16 wording: describes the private iPhone test version. Check every sharing answer against the final store build.",
           site.directReels
@@ -99,6 +103,7 @@ export default function Support() {
         </aside>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-    </section>
+      </section>
+    </>
   );
 }
