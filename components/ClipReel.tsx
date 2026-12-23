@@ -2,17 +2,22 @@
 import { useEffect, useRef, useState } from "react";
 
 const clips = [
+  { id: "opening-show", title: "The opening show", club: "Eclipse United at Volt Union", kind: "Before kickoff" },
   { id: "goal-azure", title: "Goal and instant replay", club: "Port Azure", kind: "Phone view" },
   { id: "foul-replay", title: "The foul, then the penalty", club: "Port Azure", kind: "Replay" },
   { id: "goal-orchid", title: "Through the gate", club: "Orchid Drift", kind: "Phone view" },
   { id: "victory-lap", title: "The winners' lap", club: "Volt Union", kind: "Full time" },
+  { id: "riders", title: "Meet the riders", club: "All six clubs", kind: "My player" },
 ];
 
-/** Game footage on a tilting phone. Each clip hands over to the next. */
+/** Game footage on a tilting phone. Tap a clip to watch it; otherwise each one hands over to the next. */
 export default function ClipReel() {
   const [on, setOn] = useState(0);
   const [seen, setSeen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(false);
+  // Set once someone picks a clip, so it plays even where autoplay is off.
+  const picked = useRef(false);
+  const screen = useRef<HTMLDivElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
   const bar = useRef<HTMLElement>(null);
   const visible = useRef(false);
@@ -22,13 +27,13 @@ export default function ClipReel() {
     const io = new IntersectionObserver(([e]) => {
       visible.current = e.isIntersecting;
       if (e.isIntersecting) setSeen(true);
-      if (e.isIntersecting && !calm()) vid.current?.play().catch(() => {}); else vid.current?.pause();
+      if (e.isIntersecting && (picked.current || !calm())) vid.current?.play().catch(() => {}); else vid.current?.pause();
     }, { threshold: 0.25 });
-    if (box.current) io.observe(box.current);
+    if (screen.current) io.observe(screen.current);
     return () => io.disconnect();
   }, []);
   useEffect(() => {
-    if (seen && visible.current && !calm()) vid.current?.play().catch(() => {});
+    if (seen && (picked.current || (visible.current && !calm()))) vid.current?.play().catch(() => {});
   }, [on, seen]);
 
   const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -37,27 +42,47 @@ export default function ClipReel() {
     e.currentTarget.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 12}deg`);
     e.currentTarget.style.setProperty("--rx", `${(0.5 - (e.clientY - r.top) / r.height) * 9}deg`);
   };
+  const toggle = () => {
+    const v = vid.current;
+    if (!v) return;
+    picked.current = v.paused;
+    if (v.paused) { setSeen(true); v.play().catch(() => {}); } else v.pause();
+  };
+  const pick = (i: number) => {
+    picked.current = true;
+    setSeen(true);
+    if (i === on && vid.current) { vid.current.currentTime = 0; vid.current.play().catch(() => {}); }
+    setOn(i);
+    // The clips sit below the screen, so bring it back into view when it is cut off.
+    const r = screen.current?.getBoundingClientRect();
+    if (r && (r.top < 76 || r.bottom > window.innerHeight)) {
+      screen.current?.scrollIntoView({ block: r.height > window.innerHeight - 76 ? "start" : "center", behavior: calm() ? "auto" : "smooth" });
+    }
+  };
   const c = clips[on];
   return (
-    <div className="reel" ref={box}>
-      <div className="phone-space" onPointerMove={tilt} onPointerLeave={(e) => { e.currentTarget.style.removeProperty("--rx"); e.currentTarget.style.removeProperty("--ry"); }}>
+    <div className="reel">
+      <div className="phone-space" ref={screen} onPointerMove={tilt} onPointerLeave={(e) => { e.currentTarget.style.removeProperty("--rx"); e.currentTarget.style.removeProperty("--ry"); }}>
         <div className="phone">
           <video
             key={c.id} ref={vid} poster={`/media/clips/${c.id}.jpg`} src={seen ? `/media/clips/${c.id}.mp4` : undefined}
             muted playsInline controls={false} preload="metadata" aria-label={`${c.club}, ${c.title}. JetCourt game footage.`}
-            onClick={(e) => { const v = e.currentTarget; if (v.paused) v.play(); else v.pause(); }}
+            onClick={toggle} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
             onTimeUpdate={(e) => { const v = e.currentTarget; if (bar.current && v.duration) bar.current.style.transform = `scaleX(${v.currentTime / v.duration})`; }}
             onEnded={() => setOn((on + 1) % clips.length)}
           />
+          {!playing && <button type="button" className="reel-play" onClick={toggle} aria-label={`Play ${c.title}`}><i /></button>}
         </div>
       </div>
       <p className="reel-now" key={c.id}><span className="tag">{c.kind}</span><strong>{c.title}</strong><span>{c.club}</span></p>
+      <p className="reel-hint">Pick a clip to watch</p>
       <ul className="reel-list">
         {clips.map((k, i) => (
           <li key={k.id}>
-            <button type="button" aria-pressed={i === on} onClick={() => setOn(i)}>
+            <button type="button" aria-pressed={i === on} onClick={() => pick(i)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/media/clips/${k.id}.jpg`} width={280} height={158} loading="lazy" alt="" />
+              <img src={`/media/clips/${k.id}.jpg`} width={280} height={130} loading="lazy" alt="" />
+              <i className="cue" aria-hidden="true" />
               <span>{k.title}</span>
               {i === on && <i className="bar"><b ref={bar} /></i>}
             </button>
