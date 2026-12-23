@@ -6,11 +6,11 @@ export const site = {
     "JetCourt is a seven-a-side flying team sport for iPhone. Ride a carbon broom, pass through traffic and score through three gates. Play offline, no account required.",
   supportEmail: "support@jetcourt.com",
   appStoreUrl: "https://apps.apple.com/us/app/id6850392853",
-  /** The version the footage shows. Until Apple releases it, the home page labels it "Coming in the next free update". */
+  /** The version the footage shows. Until Apple releases it, the home page labels it "Coming in the next update". */
   footageVersion: "1.2",
   /** Build 16: the direct Reels button. Set to false if it is deferred; the support and privacy pages then drop the direct-transfer wording. */
   directReels: true,
-  price: "0",
+  price: "0.99",
   priceCurrency: "USD",
   hashtag: "JetCourt",
 };
@@ -37,7 +37,7 @@ export const faqs = [
   },
   {
     q: "How much does JetCourt cost?",
-    a: "JetCourt is free to download on the App Store. There are no ads.",
+    a: "JetCourt costs $0.99 in the US App Store, paid once. Prices in other countries vary. There are no ads.",
   },
   {
     q: "Do I need an account or an internet connection?",

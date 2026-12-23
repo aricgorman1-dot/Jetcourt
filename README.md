@@ -25,7 +25,7 @@ To write your own post for a version, add `version: "1.2"` (in quotes) to its fr
 
 Past versions are kept in `releases.json` in the Blob store.
 
-The home page footage shows the version in `footageVersion` (`lib/site.ts`). Until that version is live, the page labels it "Coming in the next free update". The label goes away by itself.
+The home page footage shows the version in `footageVersion` (`lib/site.ts`). Until that version is live, the page labels it "Coming in the next update". The label goes away by itself.
 
 ## Waitlist
 

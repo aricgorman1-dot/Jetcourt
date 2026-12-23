@@ -13,7 +13,7 @@ export async function GET() {
 - Type: sports video game, seven-a-side (7v7) aerial team sport
 - Platform: iPhone, played in landscape
 - Status: out now on the App Store: ${site.appStoreUrl}
-- Price: free to download, no ads
+- Price: $${site.price} in the US App Store, paid once, no ads
 - Play: offline against the computer, no account required
 - Scoring: two outside gates worth 2 points each, one high center gate worth 3 points
 - Match length: two halves of about three minutes, penalty shootout if tied

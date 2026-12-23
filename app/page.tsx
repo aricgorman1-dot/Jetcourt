@@ -53,7 +53,7 @@ export const revalidate = 600;
 
 export default async function Home() {
   const updates = await getUpdates();
-  const nextUpdate = (await hasShipped(site.footageVersion)) ? null : "Coming in the next free update";
+  const nextUpdate = (await hasShipped(site.footageVersion)) ? null : "Coming in the next update";
   return (
     <>
       {/* ── Hero ───────────────────────────────────────── */}
@@ -77,7 +77,7 @@ export default async function Home() {
           <ul className="stats" aria-label="Game facts">
             <li><strong>7v7</strong>aerial sport</li>
             <li><strong>6</strong>clubs</li>
-            <li><strong>Free</strong>to download</li>
+            <li><strong>${site.price}</strong>no ads</li>
             <li><strong>Offline</strong>no account</li>
           </ul>
         </div>
@@ -255,7 +255,7 @@ export default async function Home() {
           <Image className="app-icon" src="/media/icon.webp" width={112} height={112} alt="JetCourt app icon" />
           <p className="kicker center"><b />Out now on the App Store</p>
           <h2>Your team <em>is waiting.</em></h2>
-          <p className="narrow">Free to download for iPhone. No ads, no account, and it plays offline.</p>
+          <p className="narrow">${site.price} for iPhone. No ads, no account, and it plays offline.</p>
           <StoreButton />
         </div>
       </section>

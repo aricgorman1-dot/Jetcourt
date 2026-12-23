@@ -9,4 +9,4 @@ JetCourt is headed to the App Store. It is a seven-a-side team sport played in t
 
 The first release is built for iPhone and plays in landscape. Matches run offline against the computer, and you do not need an account.
 
-**Update, 22 December:** JetCourt is [out now on the App Store](https://apps.apple.com/us/app/id6850392853). It is free to download and has no ads.
+**Update, 22 December:** JetCourt is [out now on the App Store](https://apps.apple.com/us/app/id6850392853). It has no ads.
