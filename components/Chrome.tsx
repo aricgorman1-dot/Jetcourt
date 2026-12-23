@@ -14,12 +14,13 @@ export function Header() {
     <header className="site-header">
       <Wordmark />
       <nav aria-label="Main">
+        <Link href="/#show">What&rsquo;s new</Link>
         <Link href="/#game">The game</Link>
         <Link href="/#updates">Updates</Link>
         <Link href="/#community">Community</Link>
         <Link href="/support">Support</Link>
       </nav>
-      <Link href="/#waitlist" className="btn small"><span>Get notified</span></Link>
+      <a href={site.appStoreUrl} rel="noopener" className="btn small" aria-label="Out now. Get JetCourt on the App Store."><span>Out now</span></a>
     </header>
   );
 }

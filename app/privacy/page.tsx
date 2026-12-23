@@ -16,7 +16,7 @@ export default function Privacy() {
       <PageHero shot="lock">
         <p className="kicker"><b />JetCourt</p>
         <h1>Privacy <em>policy.</em></h1>
-        <p className="fine">Last updated 21 December 2026 · Need help with the game? See <Link href="/support">player support</Link>.</p>
+        <p className="fine">Last updated 23 December 2026 · Need help with the game? See <Link href="/support">player support</Link>.</p>
       </PageHero>
       <section className="band glass body" data-shot="lock">
       <div className="wrap narrow-wrap prose sheet">
@@ -26,7 +26,7 @@ export default function Privacy() {
             ? "Direct Reels: shown. If the button is deferred, one switch removes this section on both pages."
             : "Direct Reels: hidden, because the button is marked as deferred.",
           "Legal publisher: the policy does not yet name the person or company that publishes JetCourt.",
-          "Effective date: still shows 21 December 2026.",
+          "Effective date: now shows 23 December 2026, for the waitlist change.",
           "Hosting logs and support email retention: unchanged from the live page, still awaiting your confirmation.",
         ]} />
 
@@ -54,7 +54,7 @@ export default function Privacy() {
 
         <h2 className="sub">This website</h2>
         <h3>Launch waitlist</h3>
-        <p>If you join the waitlist, we store the email address you enter and the date you joined. We use it only to tell you when JetCourt is available. We do not sell it or share it for advertising. The list is stored with our hosting provider, Vercel. To be removed, email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> from that address.</p>
+        <p>The waitlist is closed now that JetCourt is out. If you joined it, we store the email address you entered and the date you joined. We use it only to tell you when JetCourt is available. We do not sell it or share it for advertising. The list is stored with our hosting provider, Vercel. To be removed, email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> from that address.</p>
         <h3>Cookies and tracking</h3>
         <p>This site does not set advertising cookies or use an analytics service. Our hosting provider processes standard request data, such as IP address and browser type, to deliver and protect the site.</p>
         <h3>Links to other services</h3>

@@ -2,12 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const clips = [
-  { id: "phone-view", title: "Two quick goals", club: "Port Azure", kind: "Phone view" },
-  { id: "one-touch", title: "One-touch finish", club: "Ember Coast", kind: "Goal" },
-  { id: "keeper-save", title: "Denied at the gate", club: "Eclipse United", kind: "Save" },
-  { id: "long-range", title: "From 77 meters", club: "Glacier City", kind: "Goal" },
-  { id: "collision", title: "Midair collision", club: "Volt Union", kind: "Contact" },
-  { id: "pass-and-move", title: "Pass and move", club: "Orchid Drift", kind: "Goal" },
+  { id: "goal-azure", title: "Goal and instant replay", club: "Port Azure", kind: "Phone view" },
+  { id: "foul-replay", title: "The foul, then the penalty", club: "Port Azure", kind: "Replay" },
+  { id: "goal-orchid", title: "Through the gate", club: "Orchid Drift", kind: "Phone view" },
+  { id: "victory-lap", title: "The winners' lap", club: "Volt Union", kind: "Full time" },
 ];
 
 /** Game footage on a tilting phone. Each clip hands over to the next. */

@@ -17,13 +17,13 @@ summary: One sentence shown in the feed.
 The post body, in Markdown.
 ```
 
-## Launch day
+## When a new version reaches the App Store
 
-Set `appStoreUrl` in `lib/site.ts` to the App Store listing URL. The "Coming soon" button becomes a download link.
+The footage on the home page shows version 1.2. Until Apple releases it, set `newVersionLive` in `lib/site.ts` to `false` and the page says the new features are coming in the next free update. Set it to `true` on release day.
 
 ## Waitlist
 
-Signups are saved as private files in the Vercel Blob store connected to this project (`waitlist/*.json`). The site needs the `BLOB_READ_WRITE_TOKEN` environment variable, which Vercel sets when the store is connected.
+The waitlist closed when the game launched and the site no longer takes signups. Earlier signups are still private files in the Vercel Blob store connected to this project (`waitlist/*.json`).
 
 ## Run locally
 

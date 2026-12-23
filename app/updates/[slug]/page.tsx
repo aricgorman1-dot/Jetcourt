@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
+import StoreButton from "@/components/StoreButton";
 import { site } from "@/lib/site";
 import { getUpdate, getUpdates } from "@/lib/updates";
 
@@ -53,7 +54,7 @@ export default async function UpdatePage({ params }: Props) {
       <div className="band glass body" data-shot="chase">
       <div className="wrap narrow-wrap prose sheet">
         <div dangerouslySetInnerHTML={{ __html: u.html }} />
-        <p><Link className="btn" href="/#waitlist"><span>Join the waitlist</span></Link></p>
+        <p><StoreButton /></p>
       </div>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
