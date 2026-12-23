@@ -5,12 +5,12 @@ export const site = {
   description:
     "JetCourt is a seven-a-side flying team sport for iPhone. Ride a carbon broom, pass through traffic and score through three gates. Play offline, no account required.",
   supportEmail: "support@jetcourt.com",
-  // Set this to the live listing URL on launch day. While it is null the site
-  // shows "Coming soon to the App Store" and the waitlist.
-  appStoreUrl: null as string | null,
+  appStoreUrl: "https://apps.apple.com/us/app/id6850392853",
+  /** The footage shows version 1.2. Set to true once Apple releases it, and the "coming in the next update" labels go away. */
+  newVersionLive: false,
   /** Build 16: the direct Reels button. Set to false if it is deferred; the support and privacy pages then drop the direct-transfer wording. */
   directReels: true,
-  price: "3.99",
+  price: "0",
   priceCurrency: "USD",
   hashtag: "JetCourt",
 };
@@ -32,12 +32,12 @@ export const faqs = [
     a: "There are three gates at each end. A shot through either outside gate is worth two points. A shot through the high center gate is worth three. The team with the most points at full time wins, and a tie goes to a penalty shootout.",
   },
   {
-    q: "When does JetCourt come out?",
-    a: "JetCourt is coming soon to the App Store. A release date has not been announced. Join the waitlist and you will get one email the day it goes live.",
+    q: "Where can I get JetCourt?",
+    a: "JetCourt is out now on the App Store for iPhone.",
   },
   {
     q: "How much does JetCourt cost?",
-    a: "JetCourt is planned as a one-time purchase of US$3.99 on the App Store. There are no ads.",
+    a: "JetCourt is free to download on the App Store. There are no ads.",
   },
   {
     q: "Do I need an account or an internet connection?",
@@ -56,3 +56,6 @@ export const faqs = [
     a: "You can play a single match with any of six clubs at Rookie, Club or Elite difficulty, take a club through a cup, learn the controls in a guided tutorial, and practice penalties as either the shooter or the keeper.",
   },
 ];
+
+/** Shown beside footage of features the App Store version does not have yet. */
+export const nextUpdate = site.newVersionLive ? null : "Coming in the next free update";

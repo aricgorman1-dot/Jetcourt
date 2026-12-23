@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import HeroVideo from "@/components/HeroVideo";
+import AutoClip from "@/components/AutoClip";
 import ClipReel from "@/components/ClipReel";
 import ClubPicker from "@/components/ClubPicker";
 import LiveFeed from "@/components/LiveFeed";
 import PenaltyGame from "@/components/PenaltyGame";
 import StoreButton from "@/components/StoreButton";
-import WaitlistForm from "@/components/WaitlistForm";
-import { faqs, site, socials } from "@/lib/site";
+import { clubs } from "@/lib/clubs";
+import { faqs, nextUpdate, site, socials } from "@/lib/site";
 import { getUpdates } from "@/lib/updates";
 
 const gameLd = {
@@ -27,7 +28,7 @@ const gameLd = {
   numberOfPlayers: { "@type": "QuantitativeValue", value: 1 },
   inLanguage: "en",
   publisher: { "@id": `${site.url}/#org` },
-  offers: { "@type": "Offer", price: site.price, priceCurrency: site.priceCurrency, category: "One-time purchase" },
+  offers: { "@type": "Offer", price: site.price, priceCurrency: site.priceCurrency, availability: "https://schema.org/InStock", url: site.appStoreUrl },
 };
 
 const faqLd = {
@@ -36,11 +37,15 @@ const faqLd = {
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 
+const mascots: Record<string, string> = {
+  azure: "The ray", ember: "The kite", volt: "The jackrabbit", glacier: "The polar bear", orchid: "The hummingbird", eclipse: "The wolf",
+};
+
 const shots = [
-  { src: "/media/02-attack.webp", alt: "A rider attacking the gates with defenders closing in", cap: "On the attack" },
-  { src: "/media/03-keeper.webp", alt: "A keeper guarding the three gates during penalty practice", cap: "Keeper practice" },
-  { src: "/media/04-kickoff.webp", alt: "The pre-match guide showing Port Azure against Ember Coast", cap: "Kick off" },
-  { src: "/media/05-home.webp", alt: "The JetCourt home menu with a rider holding the ball", cap: "Pick your club" },
+  { src: "/media/06-replay.webp", alt: "An instant replay of a Port Azure rider throwing at the gates under floodlights", cap: "Instant replay" },
+  { src: "/media/07-gate.webp", alt: "A replay camera looking up through a gate as the ball flies toward it", cap: "Through the gate" },
+  { src: "/media/08-foul.webp", alt: "A foul replay with both riders labeled", cap: "Foul replay" },
+  { src: "/media/09-lap.webp", alt: "Volt Union riders celebrating on their victory lap beside the match stats", cap: "Victory lap" },
 ];
 
 export default function Home() {
@@ -53,7 +58,7 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-focus" data-focus />
         <div className="hero-copy">
-          <p className="kicker"><b />Coming soon to iPhone</p>
+          <p className="kicker"><b />Out now on iPhone</p>
           <h1>
             Seven riders.<br />Three gates.<br /><em>One last pass.</em>
           </h1>
@@ -62,13 +67,13 @@ export default function Home() {
             through the high gate for three.
           </p>
           <div className="cta">
-            <Link className="btn" href="#waitlist"><span>Join the waitlist</span></Link>
             <StoreButton />
+            <a className="text-link" href="#show">Watch the opening show ↓</a>
           </div>
           <ul className="stats" aria-label="Game facts">
             <li><strong>7v7</strong>aerial sport</li>
             <li><strong>6</strong>clubs</li>
-            <li><strong>$3.99</strong>one-time</li>
+            <li><strong>Free</strong>to download</li>
             <li><strong>Offline</strong>no account</li>
           </ul>
         </div>
@@ -78,6 +83,42 @@ export default function Home() {
       <div className="ticker" aria-hidden="true">
         <div>{[0, 1].map((k) => <span key={k}>{["Fly", "Pass", "Sprint", "Steal", "Shoot", "Score", "Fly", "Pass", "Sprint", "Steal", "Shoot", "Score"].map((w, i) => <b key={i}>{w}</b>)}</span>)}</div>
       </div>
+
+      {/* ── Opening show ───────────────────────────────── */}
+      <section id="show" className="band glass" data-shot="crowd">
+        <div className="wrap">
+          <p className="kicker reveal"><b />The opening show{nextUpdate && <span className="soon-tag">{nextUpdate}</span>}</p>
+          <h2 className="reveal">Every team makes <em>an entrance.</em></h2>
+          <p className="reveal narrow">
+            Before kickoff each side flies in over the stadium rim, and up to 960 drones draw its mascot above the pitch
+            in the club&rsquo;s colors.
+          </p>
+          <div className="wide-clip reveal"><AutoClip id="opening-show" label="Game footage of the opening show: Eclipse United and Volt Union fly in, and drones form a wolf and a jackrabbit." /></div>
+          <ul className="mascots">
+            {clubs.map((c, i) => (
+              <li key={c.id} className="reveal" style={{ transitionDelay: `${i * 60}ms`, "--k": c.glow } as React.CSSProperties}>
+                <Image src={`/media/mascots/${c.id}.webp`} width={720} height={396} sizes="(max-width: 900px) 50vw, 17vw" alt={`${mascots[c.id]} drawn in the sky by drones`} />
+                <strong>{mascots[c.id]}</strong><span>{c.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── New riders ─────────────────────────────────── */}
+      <section id="riders" className="band glass" data-shot="sky">
+        <div className="wrap riders">
+          <div className="wide-clip reveal"><AutoClip id="riders" label="Game footage of the My player screen, showing eight different riders in their club kits." /></div>
+          <div className="reveal">
+            <p className="kicker"><b />New riders{nextUpdate && <span className="soon-tag">{nextUpdate}</span>}</p>
+            <h2>New faces. <em>Maybe yours.</em></h2>
+            <p>
+              Every club has its own seven riders, with new faces, hair and builds. Or make your own: choose a face, one of
+              fifteen hairstyles, a name and a number, and you are that rider at every kickoff.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* ── What it is ─────────────────────────────────── */}
       <section id="game" className="band tall" data-shot="gates">
@@ -153,14 +194,14 @@ export default function Home() {
       {/* ── Gameplay media ─────────────────────────────── */}
       <section id="gameplay" className="band glass" data-shot="flock">
         <div className="wrap">
-          <p className="kicker reveal"><b />Gameplay</p>
+          <p className="kicker reveal"><b />Gameplay{nextUpdate && <span className="soon-tag">{nextUpdate}</span>}</p>
           <h2 className="reveal">Watch it <em>move.</em></h2>
-          <p className="reveal narrow">Filmed in the game, under the stadium lights. Some shots use a broadcast camera.</p>
+          <p className="reveal narrow">Every goal gets an instant replay, fouls are shown again before the penalty, and the winners fly a lap at full time.</p>
           <ClipReel />
           <div className="gallery">
             {shots.map((s, i) => (
               <figure key={s.src} className="reveal" style={{ transitionDelay: `${i * 70}ms` }}>
-                <Image src={s.src} width={1800} height={828} sizes="(max-width: 900px) 50vw, 25vw" alt={s.alt} />
+                <Image src={s.src} width={1280} height={592} sizes="(max-width: 900px) 50vw, 25vw" alt={s.alt} />
                 <figcaption>{s.cap}</figcaption>
               </figure>
             ))}
@@ -204,17 +245,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Waitlist ───────────────────────────────────── */}
-      <section id="waitlist" className="band waitlist" data-shot="through">
+      {/* ── Out now ────────────────────────────────────── */}
+      <section id="get" className="band get" data-shot="through">
         <div className="wrap reveal">
           <Image className="app-icon" src="/media/icon.webp" width={112} height={112} alt="JetCourt app icon" />
-          <p className="kicker center"><b />Coming soon to the App Store</p>
-          <h2>Be first <em>through the gate.</em></h2>
-          <p className="narrow">Leave your email and we&rsquo;ll tell you the day JetCourt goes live. One email. No newsletter.</p>
-          <WaitlistForm source="home" />
-          <p className="fine">
-            We use your address only to send the launch notice. See the <Link href="/privacy">privacy policy</Link>.
-          </p>
+          <p className="kicker center"><b />Out now on the App Store</p>
+          <h2>Your team <em>is waiting.</em></h2>
+          <p className="narrow">Free to download for iPhone. No ads, no account, and it plays offline.</p>
+          <StoreButton />
         </div>
       </section>
 

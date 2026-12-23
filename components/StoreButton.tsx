@@ -9,19 +9,11 @@ function Glyph() {
   );
 }
 
+/** The gold "Out now" button. It opens the App Store listing. */
 export default function StoreButton() {
-  if (site.appStoreUrl) {
-    return (
-      <a className="store" href={site.appStoreUrl} rel="noopener">
-        <Glyph />
-        <span><small>Download on the</small>App Store</span>
-      </a>
-    );
-  }
   return (
-    <a className="store soon" href="#waitlist" aria-label="Coming soon to the App Store. Join the waitlist.">
-      <Glyph />
-      <span><small>Coming soon to the</small>App Store</span>
+    <a className="btn out-now" href={site.appStoreUrl} rel="noopener">
+      <span><Glyph /><span><small>Out now on the</small>App Store</span></span>
     </a>
   );
 }
