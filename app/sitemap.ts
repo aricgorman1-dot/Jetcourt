@@ -2,8 +2,10 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { getUpdates } from "@/lib/updates";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const updates = getUpdates();
+export const revalidate = 600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const updates = await getUpdates();
   const latest = updates[0]?.date;
   return [
     { url: site.url, lastModified: latest, changeFrequency: "weekly", priority: 1 },

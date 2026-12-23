@@ -2,11 +2,12 @@ import { site } from "@/lib/site";
 import { getUpdates } from "@/lib/updates";
 
 export const dynamic = "force-static";
+export const revalidate = 600;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export function GET() {
-  const items = getUpdates()
+export async function GET() {
+  const items = (await getUpdates())
     .map(
       (u) => `<item><title>${esc(u.title)}</title><link>${site.url}/updates/${u.slug}</link><guid>${site.url}/updates/${u.slug}</guid><pubDate>${new Date(u.date).toUTCString()}</pubDate><description>${esc(u.summary)}</description></item>`
     )

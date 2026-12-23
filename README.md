@@ -17,9 +17,15 @@ summary: One sentence shown in the feed.
 The post body, in Markdown.
 ```
 
-## When a new version reaches the App Store
+## App Store releases
 
-The footage on the home page shows version 1.2. Until Apple releases it, set `newVersionLive` in `lib/site.ts` to `false` and the page says the new features are coming in the next free update. Set it to `true` on release day.
+New versions post themselves. Every 10 minutes at most, the site asks Apple's public listing which version is live (`lib/releases.ts`). Once an update is approved and released (press Release in App Store Connect if the version is on manual release), "Version X is out" appears in the feed with the "What's New" text. Apple's listing can lag a release by a few hours.
+
+To write your own post for a version, add `version: "1.2"` (in quotes) to its front matter. It replaces the automatic entry.
+
+Past versions are kept in `releases.json` in the Blob store.
+
+The home page footage shows the version in `footageVersion` (`lib/site.ts`). Until that version is live, the page labels it "Coming in the next free update". The label goes away by itself.
 
 ## Waitlist
 
