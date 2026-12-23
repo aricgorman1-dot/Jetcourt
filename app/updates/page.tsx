@@ -3,13 +3,15 @@ import LiveFeed from "@/components/LiveFeed";
 import PageHero from "@/components/PageHero";
 import { getUpdates } from "@/lib/updates";
 
+export const revalidate = 600;
+
 export const metadata: Metadata = {
   title: "Updates",
   description: "News, release notes and how-to-play guides for JetCourt, the 7v7 aerial team sport for iPhone.",
   alternates: { canonical: "/updates" },
 };
 
-export default function Updates() {
+export default async function Updates() {
   return (
     <>
       <PageHero shot="screen">
@@ -18,7 +20,7 @@ export default function Updates() {
         <p className="lede">Release news, new features and how-to-play notes.</p>
       </PageHero>
       <section className="band glass body" data-shot="flock">
-        <div className="wrap narrow-wrap"><LiveFeed updates={getUpdates()} /></div>
+        <div className="wrap narrow-wrap"><LiveFeed updates={await getUpdates()} /></div>
       </section>
     </>
   );

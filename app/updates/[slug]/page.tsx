@@ -8,15 +8,16 @@ import { getUpdate, getUpdates } from "@/lib/updates";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getUpdates().map((u) => ({ slug: u.slug }));
+export async function generateStaticParams() {
+  return (await getUpdates()).map((u) => ({ slug: u.slug }));
 }
 
-export const dynamicParams = false;
+// New App Store releases get a page without a new build.
+export const revalidate = 600;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const u = getUpdate(slug);
+  const u = await getUpdate(slug);
   if (!u) return {};
   return {
     title: u.title,
@@ -28,10 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function UpdatePage({ params }: Props) {
   const { slug } = await params;
-  const u = getUpdate(slug);
+  const u = await getUpdate(slug);
   if (!u) notFound();
   // Each story gets its own club, kit and camera angle.
-  const n = getUpdates().findIndex((x) => x.slug === slug);
+  const n = (await getUpdates()).findIndex((x) => x.slug === slug);
   const ld = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",

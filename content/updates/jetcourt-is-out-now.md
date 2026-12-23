@@ -2,6 +2,7 @@
 title: JetCourt is out now
 date: 2026-12-22T23:58:00Z
 tag: Release
+version: "1.0"
 summary: Seven riders, three gates and six clubs. JetCourt is free to download on the App Store.
 ---
 

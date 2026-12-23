@@ -6,8 +6,8 @@ export const site = {
     "JetCourt is a seven-a-side flying team sport for iPhone. Ride a carbon broom, pass through traffic and score through three gates. Play offline, no account required.",
   supportEmail: "support@jetcourt.com",
   appStoreUrl: "https://apps.apple.com/us/app/id6850392853",
-  /** The footage shows version 1.2. Set to true once Apple releases it, and the "coming in the next update" labels go away. */
-  newVersionLive: false,
+  /** The version the footage shows. Until Apple releases it, the home page labels it "Coming in the next free update". */
+  footageVersion: "1.2",
   /** Build 16: the direct Reels button. Set to false if it is deferred; the support and privacy pages then drop the direct-transfer wording. */
   directReels: true,
   price: "0",
@@ -56,6 +56,3 @@ export const faqs = [
     a: "You can play a single match with any of six clubs at Rookie, Club or Elite difficulty, take a club through a cup, learn the controls in a guided tutorial, and practice penalties as either the shooter or the keeper.",
   },
 ];
-
-/** Shown beside footage of features the App Store version does not have yet. */
-export const nextUpdate = site.newVersionLive ? null : "Coming in the next free update";

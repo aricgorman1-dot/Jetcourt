@@ -2,8 +2,9 @@ import { site, faqs } from "@/lib/site";
 import { getUpdates } from "@/lib/updates";
 
 export const dynamic = "force-static";
+export const revalidate = 600;
 
-export function GET() {
+export async function GET() {
   const text = `# JetCourt
 
 > ${site.description}
@@ -31,7 +32,7 @@ export function GET() {
 ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 
 ## Latest updates
-${getUpdates().map((u) => `- [${u.title}](${site.url}/updates/${u.slug}) (${u.date.slice(0, 10)}): ${u.summary}`).join("\n")}
+${(await getUpdates()).map((u) => `- [${u.title}](${site.url}/updates/${u.slug}) (${u.date.slice(0, 10)}): ${u.summary}`).join("\n")}
 `;
   return new Response(text, { headers: { "content-type": "text/plain; charset=utf-8" } });
 }

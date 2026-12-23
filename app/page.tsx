@@ -8,7 +8,8 @@ import LiveFeed from "@/components/LiveFeed";
 import PenaltyGame from "@/components/PenaltyGame";
 import StoreButton from "@/components/StoreButton";
 import { clubs } from "@/lib/clubs";
-import { faqs, nextUpdate, site, socials } from "@/lib/site";
+import { faqs, site, socials } from "@/lib/site";
+import { hasShipped } from "@/lib/releases";
 import { getUpdates } from "@/lib/updates";
 
 const gameLd = {
@@ -48,8 +49,11 @@ const shots = [
   { src: "/media/09-lap.webp", alt: "Volt Union riders celebrating on their victory lap beside the match stats", cap: "Victory lap" },
 ];
 
-export default function Home() {
-  const updates = getUpdates();
+export const revalidate = 600;
+
+export default async function Home() {
+  const updates = await getUpdates();
+  const nextUpdate = (await hasShipped(site.footageVersion)) ? null : "Coming in the next free update";
   return (
     <>
       {/* ── Hero ───────────────────────────────────────── */}
