@@ -189,6 +189,7 @@ export default async function Home() {
             <h2>Whose colors <em>are you flying?</em></h2>
             <p>Tap a badge. The kit, the broom and the crowd all change with it. In the game, any club can ride any broom.</p>
             <ClubPicker />
+            <p><Link className="text-link" href="/history">Where the sport and its clubs come from →</Link></p>
           </div>
         </div>
       </section>

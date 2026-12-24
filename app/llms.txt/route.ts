@@ -25,6 +25,7 @@ export async function GET() {
 ## Pages
 - [Home](${site.url}/): overview, new features, gameplay
 - [How to play](${site.url}/how-to-play): rules, scoring, controls, positions, penalties and levels
+- [History](${site.url}/history): how the sport began, Meridian, and the story of each club
 - [Updates](${site.url}/updates): news and release notes
 - [Support](${site.url}/support): controls, saves, sharing
 - [Privacy](${site.url}/privacy): privacy policy
