@@ -4,7 +4,6 @@ import Link from "next/link";
 import GatesDiagram from "@/components/GatesDiagram";
 import PageHero from "@/components/PageHero";
 import StoreButton from "@/components/StoreButton";
-import { hasShipped } from "@/lib/releases";
 import { shareCard } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -17,8 +16,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/how-to-play" },
   ...shareCard({ title, description, path: "/how-to-play" }),
 };
-
-export const revalidate = 600;
 
 const ld = {
   "@context": "https://schema.org",
@@ -46,9 +43,7 @@ function Controls({ caption, rows }: { caption: string; rows: string[][] }) {
   );
 }
 
-export default async function HowToPlay() {
-  // Version 1.3 adds the timed Steal and the Legend level. The page switches over once Apple releases it.
-  const timedSteal = await hasShipped("1.3");
+export default function HowToPlay() {
   return (
     <>
       <PageHero shot="gates">
@@ -93,11 +88,13 @@ export default async function HowToPlay() {
             Let go too soon and the shot falls short. Hold on too long and it sails over. More power inside the green makes
             the shot harder to save. Sprinting, or a defender beside you, makes the green smaller.
           </p>
+          <figure>
+            <Image src="/media/10-steal.webp" width={1800} height={828} sizes="(max-width: 800px) 90vw, 660px" alt="Defending in JetCourt on iPhone: a Port Azure rider beside the Ember Coast ball carrier, with the Steal button lit green above Sprint and Press, Switch and Double Team" />
+            <figcaption>On defense. Steal is green, so tap it now.</figcaption>
+          </figure>
           <Controls caption="When the other team has it" rows={[
-            timedSteal
-              ? ["Sprint & Press", "Hold it to chase the rider with the ball and stay close."]
-              : ["Sprint & Press", "Hold it to chase the rider with the ball. Steer into them to steal it."],
-            ...(timedSteal ? [["Steal", "Tap when it turns green to win the ball. Tap too early and you lose a step. On Rookie, steering into the rider is enough."]] : []),
+            ["Sprint & Press", "Hold it to chase the rider with the ball and stay close."],
+            ["Steal", "Tap when it turns green to win the ball. Tap too early and you lose a step. On Rookie, steering into the rider is enough."],
             ["Switch", "Tap to take over the teammate closest to the ball."],
             ["Double Team", "Hold it to send a teammate after the ball with you."],
             ["Bump", "Tap while it is orange to knock the ball loose. Hit from the side or the front."],
@@ -141,8 +138,8 @@ export default async function HowToPlay() {
           <ul>
             <li><strong>Rookie</strong> gives you more room and a wider green on every shot.</li>
             <li><strong>Club</strong> is the standard match.</li>
-            <li><strong>Elite</strong> rivals react faster.</li>
-            {timedSteal && <li><strong>Legend</strong> is the hardest level, with quicker rivals and a smaller green.</li>}
+            <li><strong>Elite</strong> rivals react faster and chase harder.</li>
+            <li><strong>Legend</strong> is the hardest level, with quicker rivals and a smaller green.</li>
           </ul>
           <p>
             Play a single match, a best-of-three cup, or a career: tryouts, a league season and, if you finish in the top

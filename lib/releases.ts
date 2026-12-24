@@ -4,7 +4,9 @@ import type { Update } from "@/lib/updates";
 
 const APP_ID = "6850392853";
 const BUNDLE_ID = "games.jetcourt.matchday";
-const LOOKUP = process.env.APP_STORE_LOOKUP_URL ?? `https://itunes.apple.com/lookup?id=${APP_ID}&country=us`;
+const LOOKUP = process.env.APP_STORE_LOOKUP_URL ?? `https://itunes.apple.com/lookup?id=${APP_ID}`;
+// Apple updates each country's listing at its own pace, hours apart at times. The newest answer wins.
+const COUNTRIES = ["us", "gb", "ca"];
 const HISTORY = "releases.json";
 
 export type Release = { version: string; date: string; notes: string; first: boolean };
@@ -22,8 +24,18 @@ type Listing = {
  * once an update is approved and released, so review and TestFlight never show.
  */
 async function liveRelease(): Promise<Release> {
+  const answers = await Promise.allSettled(COUNTRIES.map(listing));
+  const found = answers.flatMap((a) => (a.status === "fulfilled" ? [a.value] : []));
+  if (!found.length) throw (answers[0] as PromiseRejectedResult).reason;
+  return found.reduce((best, r) => (byVersion(r.version, best.version) > 0 ? r : best));
+}
+
+const byVersion = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
+
+async function listing(country: string): Promise<Release> {
   // Apple's cache keeps the answer to one exact address for most of a day, empty ones too. A new address each time gets the current listing.
   const url = new URL(LOOKUP);
+  url.searchParams.set("country", country);
   url.searchParams.set("t", String(Date.now()));
   const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(8000) });
   if (!res.ok) throw new Error(`App Store lookup answered ${res.status}`);
@@ -94,7 +106,7 @@ export async function getReleases(): Promise<Release[]> {
 
 /** True once this version, or a later one, is on the App Store. */
 export async function hasShipped(version: string) {
-  return (await getReleases()).some((r) => r.version.localeCompare(version, "en", { numeric: true }) >= 0);
+  return (await getReleases()).some((r) => byVersion(r.version, version) >= 0);
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

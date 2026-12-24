@@ -17,9 +17,9 @@ export async function GET() {
 - Play: offline against the computer, no account required
 - Scoring: two outside gates worth 2 points each, one high center gate worth 3 points
 - Match length: two halves of about three minutes, penalty shootout if tied
-- Modes: single match, cup, guided tutorial, penalty practice as shooter or keeper
+- Modes: single match, cup, career, guided tutorial, penalty practice as shooter or keeper
 - Clubs: six, including Port Azure and Ember Coast
-- Difficulty: Rookie, Club, Elite
+- Difficulty: Rookie, Club, Elite, Legend
 - Support: ${site.supportEmail}
 
 ## Pages

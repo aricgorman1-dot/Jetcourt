@@ -14,7 +14,7 @@ export function Header() {
     <header className="site-header">
       <Wordmark />
       <nav aria-label="Main">
-        <Link href="/#show">What&rsquo;s new</Link>
+        <Link href="/#new">What&rsquo;s new</Link>
         <Link href="/#game">The game</Link>
         <Link href="/how-to-play">How to play</Link>
         <Link href="/#updates">Updates</Link>
