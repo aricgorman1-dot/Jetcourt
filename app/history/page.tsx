@@ -57,8 +57,8 @@ export default function History() {
         <p className="kicker"><b />Since 1954</p>
         <h1>The history of <em>JetCourt.</em></h1>
         <p className="lede">
-          It started with harbor couriers, a scrap turbine core and a bet over sandwiches. This is how it became a
-          professional sport, and where every club comes from.
+          Harbor couriers started it, with a taped-up turbine core for a ball and sandwiches for a prize. Here is how
+          their evening game became a professional sport, and where every club in it comes from.
         </p>
       </PageHero>
       <section className="band glass body" data-shot="flock">
@@ -71,7 +71,7 @@ export default function History() {
               <li key={e.id} id={e.id}>
                 <p className="years">{e.years}</p>
                 <h3>{e.name}</h3>
-                <p>{e.text}</p>
+                {e.paragraphs.map((p) => <p key={p}>{p}</p>)}
               </li>
             ))}
           </ol>
@@ -79,8 +79,9 @@ export default function History() {
           <h2 id="meridian">Meridian, the host city</h2>
           <p>
             Meridian is a mild port city on a wide estuary, sixty miles upriver from the sea. It lives on shipping
-            offices, banks and trade, and office towers crowd both banks of the harbor. It has no club of its own. The
-            courier firms that started the sport closed in the 1960s, and the city kept the ground instead of a team.
+            offices, banks and trade, and office towers crowd both banks of the harbor. The one thing the city lacks is a
+            club of its own. The courier firms that started the sport closed in the 1960s and left no crew to carry on, so
+            Meridian kept the ground instead of a team.
           </p>
           <figure>
             <Image src="/media/01-match.webp" width={1800} height={828} sizes="(max-width: 800px) 90vw, 660px" alt="A JetCourt match at a packed Meridian Skypark" />
@@ -88,9 +89,9 @@ export default function History() {
           </figure>
           <p>
             The harbor board put up timber stands at Meridian Skypark in 1966. The concrete bowl that replaced them opened
-            in 1973 and holds about 48,000. Fans come by ferry and by tram over the bridge. The ground belongs to no club,
-            so finals are played on neutral ground. One original crane hoop hangs in the players&rsquo; tunnel, and riders
-            tap it on the way out.
+            in 1973 and holds about 48,000. Fans come by ferry, or by tram over the bridge that put the couriers out of
+            work. Since the ground belongs to no club, a final played there is on neutral ground. One of the original
+            crane hoops hangs in the players&rsquo; tunnel, and riders tap it on the way out.
           </p>
 
           <h2 id="league-clubs">The six league clubs</h2>
@@ -101,8 +102,9 @@ export default function History() {
 
           <h2 id="your-club">Your club</h2>
           <p>
-            The newest club in the sport began with a handwritten notice: Riders wanted. No history. Bring your own. Seven
-            riders answered. The club has no titles, no old feuds and no debts to anyone. What it becomes is up to you.
+            The newest club in the sport did not grow out of a trade or a town. It began with a handwritten notice: Riders
+            wanted. No history. Bring your own. Seven riders answered it. They have no titles yet and no old feuds to
+            carry, and what the club becomes from here is up to you.
           </p>
           <p><StoreButton /></p>
         </div>
