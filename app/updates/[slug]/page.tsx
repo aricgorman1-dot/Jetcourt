@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import StoreButton from "@/components/StoreButton";
+import { shareCard } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getUpdate, getUpdates } from "@/lib/updates";
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: u.title,
     description: u.summary,
     alternates: { canonical: `/updates/${u.slug}` },
-    openGraph: { type: "article", title: u.title, description: u.summary, publishedTime: u.date, url: `/updates/${u.slug}` },
+    ...shareCard({ title: u.title, description: u.summary, path: `/updates/${u.slug}`, publishedTime: u.date }),
   };
 }
 
@@ -38,6 +39,7 @@ export default async function UpdatePage({ params }: Props) {
     "@type": "BlogPosting",
     headline: u.title,
     description: u.summary,
+    image: `${site.url}/media/og.jpg`,
     datePublished: u.date,
     dateModified: u.date,
     mainEntityOfPage: `${site.url}/updates/${u.slug}`,

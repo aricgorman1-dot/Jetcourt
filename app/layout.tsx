@@ -3,6 +3,7 @@ import { Saira, Noto_Sans } from "next/font/google";
 import { Header, Footer } from "@/components/Chrome";
 import Reveal from "@/components/Reveal";
 import Stage from "@/components/Stage";
+import { shareCard } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -11,20 +12,14 @@ const body = Noto_Sans({ subsets: ["latin"], weight: ["400", "600", "700"], vari
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "JetCourt · 7v7 aerial team sport for iPhone", template: "%s · JetCourt" },
+  title: { default: `JetCourt: ${site.tagline[0].toLowerCase()}${site.tagline.slice(1)}`, template: "%s · JetCourt" },
   description: site.description,
   applicationName: site.name,
   keywords: ["JetCourt", "flying sports game", "broom sport game", "iPhone sports game", "7v7", "offline iPhone game", "arcade sports"],
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    title: "JetCourt · Seven riders. Three gates. One last pass.",
-    description: site.description,
-    url: site.url,
-    images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: "A JetCourt attack in a packed stadium" }],
-  },
-  twitter: { card: "summary_large_image", title: "JetCourt", description: site.description, images: ["/media/og.jpg"] },
+  ...shareCard({ title: "JetCourt · Seven riders. Three gates. One last pass.", description: site.description, path: "/" }),
+  // Safari on iPhone shows Apple's own "View in the App Store" bar above the page.
+  itunes: { appId: site.appStoreUrl.split("/id")[1] },
   robots: { index: true, follow: true },
 };
 
@@ -40,6 +35,7 @@ const orgLd = {
       url: site.url,
       logo: `${site.url}/media/icon.webp`,
       email: site.supportEmail,
+      sameAs: [site.appStoreUrl],
       contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: site.supportEmail },
     },
     { "@type": "WebSite", "@id": `${site.url}/#site`, url: site.url, name: site.name, publisher: { "@id": `${site.url}/#org` } },
