@@ -1,9 +1,9 @@
 export const site = {
   name: "JetCourt",
   url: "https://jetcourt.com",
-  tagline: "7v7 aerial team sport",
+  tagline: "The flying broom sports game for iPhone",
   description:
-    "JetCourt is a seven-a-side flying team sport for iPhone. Ride a carbon broom, pass through traffic and score through three gates. Play offline, no account required.",
+    "JetCourt is an iPhone game about a professional sport played on flying brooms. Pass in midair and throw through three tall hoops in 7v7 matches. Plays offline.",
   supportEmail: "support@jetcourt.com",
   appStoreUrl: "https://apps.apple.com/us/app/id6850392853",
   /** The version the footage shows. Until Apple releases it, the home page labels it "Coming in the next free update". */
@@ -25,7 +25,7 @@ export const socials = [
 export const faqs = [
   {
     q: "What is JetCourt?",
-    a: "JetCourt is a seven-a-side aerial team sport for iPhone. You fly a carbon broom around a stadium, pass to teammates and throw the ball through one of three gates. Matches are played offline against the computer.",
+    a: "JetCourt is an iPhone game about a professional sport played on flying brooms. Two teams of seven fly around a stadium, pass the ball and throw it through one of three tall hoops, called gates. Matches are played offline against the computer.",
   },
   {
     q: "How do you score in JetCourt?",

@@ -10,7 +10,7 @@ export async function GET() {
 > ${site.description}
 
 ## Key facts
-- Type: sports video game, seven-a-side (7v7) aerial team sport
+- Type: iPhone sports video game about a professional seven-a-side (7v7) sport played on flying brooms
 - Platform: iPhone, played in landscape
 - Status: out now on the App Store: ${site.appStoreUrl}
 - Price: free to download, no ads

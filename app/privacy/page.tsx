@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ConfirmNote from "@/components/ConfirmNote";
 import PageHero from "@/components/PageHero";
+import { shareCard } from "@/lib/seo";
 import { site } from "@/lib/site";
+
+const description = "How JetCourt handles your information in the iPhone game and on jetcourt.com.";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "How JetCourt handles your information in the iPhone game and on jetcourt.com.",
+  description,
   alternates: { canonical: "/privacy" },
+  ...shareCard({ title: "Privacy policy · JetCourt", description, path: "/privacy" }),
 };
 
 export default function Privacy() {

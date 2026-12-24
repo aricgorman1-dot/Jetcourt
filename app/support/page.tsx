@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ConfirmNote from "@/components/ConfirmNote";
 import PageHero from "@/components/PageHero";
+import { shareCard } from "@/lib/seo";
 import { site } from "@/lib/site";
+
+const description = "Help with JetCourt on iPhone: controls, penalties, saved matches, sharing a goal clip to Messages and other apps, and privacy.";
 
 export const metadata: Metadata = {
   title: "Player support",
-  description: "Help with JetCourt on iPhone: controls, penalties, saved matches, sharing a goal clip to Messages and other apps, and privacy.",
+  description,
   alternates: { canonical: "/support" },
+  ...shareCard({ title: "Player support · JetCourt", description, path: "/support" }),
 };
 
 const groups: { title: string; items: [string, string[]][] }[] = [

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const clips = [
@@ -80,8 +81,7 @@ export default function ClipReel() {
         {clips.map((k, i) => (
           <li key={k.id}>
             <button type="button" aria-pressed={i === on} onClick={() => pick(i)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/media/clips/${k.id}.jpg`} width={280} height={130} loading="lazy" alt="" />
+              <Image src={`/media/clips/${k.id}.jpg`} width={280} height={130} alt="" />
               <i className="cue" aria-hidden="true" />
               <span>{k.title}</span>
               {i === on && <i className="bar"><b ref={bar} /></i>}

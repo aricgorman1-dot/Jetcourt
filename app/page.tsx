@@ -18,6 +18,8 @@ const gameLd = {
   "@id": `${site.url}/#game`,
   name: site.name,
   url: site.url,
+  sameAs: [site.appStoreUrl],
+  downloadUrl: site.appStoreUrl,
   description: site.description,
   image: `${site.url}/media/og.jpg`,
   screenshot: ["01-match", "02-attack", "03-keeper"].map((s) => `${site.url}/media/${s}.webp`),
@@ -67,8 +69,8 @@ export default async function Home() {
             Seven riders.<br />Three gates.<br /><em>One last pass.</em>
           </h1>
           <p className="lede">
-            JetCourt is a seven-a-side team sport played in the air. Fly a carbon broom, thread the pass and finish
-            through the high gate for three.
+            JetCourt is an iPhone game about a professional sport played on flying brooms. Seven a side, thread the pass and
+            finish through the high gate for three.
           </p>
           <div className="cta">
             <StoreButton />
