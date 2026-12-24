@@ -272,7 +272,7 @@ figcaption { margin-top: 10px; font-size: .78rem; font-weight: 700; letter-spaci
 .reel-now .tag { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .reel-now strong { text-align: center; font: italic 900 1.7rem/1 var(--display); text-transform: uppercase; }
 .reel-hint { margin: 0 0 12px; text-align: center; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-.reel-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.reel-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
 .reel-list button { position: relative; display: block; width: 100%; padding: 0 0 10px; border: 1px solid var(--line); background: rgba(9,27,50,.9); color: var(--muted); font: 700 .82rem/1.2 var(--body); text-align: left; cursor: pointer; overflow: hidden; transition: transform .25s, border-color .2s; height: 100%; }
 .reel-list button:hover { transform: translateY(-4px); border-color: var(--gold); }
 .reel-list button[aria-pressed="true"] { border-color: var(--gold); color: var(--light); }

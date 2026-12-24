@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const clips = [
   { id: "opening-show", title: "The opening show", club: "Eclipse United at Volt Union", kind: "Before kickoff" },
+  { id: "lineups", title: "The starting lineups", club: "Eclipse United and Volt Union", kind: "New in 1.3" },
   { id: "goal-azure", title: "Goal and instant replay", club: "Port Azure", kind: "Phone view" },
   { id: "foul-replay", title: "The foul, then the penalty", club: "Port Azure", kind: "Replay" },
   { id: "goal-orchid", title: "Through the gate", club: "Orchid Drift", kind: "Phone view" },

@@ -19,7 +19,7 @@ The post body, in Markdown.
 
 ## App Store releases
 
-New versions post themselves. Every 10 minutes at most, the site asks Apple's public listing which version is live (`lib/releases.ts`). Once an update is approved and released (press Release in App Store Connect if the version is on manual release), "Version X is out" appears in the feed with the "What's New" text. Apple's listing can lag a release by a few hours.
+New versions post themselves. Every 10 minutes at most, the site asks Apple's public listing which version is live (`lib/releases.ts`). Once an update is approved and released (press Release in App Store Connect if the version is on manual release), "Version X is out" appears in the feed with the "What's New" text. Apple updates each country's listing separately, so the site checks the US, UK and Canada and uses the newest version.
 
 To write your own post for a version, add `version: "1.2"` (in quotes) to its front matter. It replaces the automatic entry.
 

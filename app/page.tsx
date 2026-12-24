@@ -91,6 +91,34 @@ export default async function Home() {
         <div>{[0, 1].map((k) => <span key={k}>{["Fly", "Pass", "Sprint", "Steal", "Shoot", "Score", "Fly", "Pass", "Sprint", "Steal", "Shoot", "Score"].map((w, i) => <b key={i}>{w}</b>)}</span>)}</div>
       </div>
 
+      {/* ── New in 1.3 ─────────────────────────────────── */}
+      <section id="new" className="band glass" data-shot="flock">
+        <div className="wrap">
+          <p className="kicker reveal"><b />New in version 1.3</p>
+          <h2 className="reveal">Louder. Tougher. <em>Named.</em></h2>
+          <p className="reveal narrow">
+            Every rider now has a name, a story and last season&rsquo;s numbers. Meet both attacks before the match, and
+            both defenses after the first goal.
+          </p>
+          <div className="wide-clip reveal"><AutoClip id="lineups" label="Game footage of the starting lineups: the Eclipse United and Volt Union attacks and defenses, each rider with a name, number and last season's figures." /></div>
+          <ul className="cards">
+            {[
+              ["Legend level", "A new top level with the quickest rivals in the game. Club and Elite are tougher too."],
+              ["Time your steal", "Close in on the ball carrier and tap Steal when it turns green. From Club up, that timing wins the ball."],
+              ["Hear the names", "More than a thousand new commentary lines, with riders called by name."],
+              ["Hip hop soundtrack", "New music, with separate settings for commentary, crowd, music and effects."],
+              ["Live brooms", "Shots and passes now bounce off them, so a broom in the way can change a play."],
+              ["Feel the match", "Your iPhone vibrates on catches, hits, saves and goals. Drones also strike far less often."],
+            ].map(([t, d], i) => (
+              <li key={t} className="reveal" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ── Opening show ───────────────────────────────── */}
       <section id="show" className="band glass" data-shot="crowd">
         <div className="wrap">
@@ -117,10 +145,10 @@ export default async function Home() {
         <div className="wrap riders">
           <div className="wide-clip reveal"><AutoClip id="riders" label="Game footage of the My player screen, showing eight different riders in their club kits." /></div>
           <div className="reveal">
-            <p className="kicker"><b />New riders{nextUpdate && <span className="soon-tag">{nextUpdate}</span>}</p>
+            <p className="kicker"><b />Your rider{nextUpdate && <span className="soon-tag">{nextUpdate}</span>}</p>
             <h2>New faces. <em>Maybe yours.</em></h2>
             <p>
-              Every club has its own seven riders, with new faces, hair and builds. Or make your own: choose a face, one of
+              Every club has its own seven riders, each with a name, a face and a story. Or make your own: choose a face, one of
               fifteen hairstyles, a name and a number, and you are that rider at every kickoff.
             </p>
           </div>
@@ -174,10 +202,10 @@ export default async function Home() {
             {[
               ["01", "Lead the pass", "Throw into open space ahead of a teammate who is already moving, or keep it and sprint past the last defender."],
               ["02", "Pick your gate", "Aim wide for a safer two, or go high for three. The keeper has to guess which."],
-              ["03", "Win it back", "Switch riders when you lose the ball. Sprint and press to close on the carrier."],
+              ["03", "Win it back", "Switch riders when you lose the ball. Sprint and press to close on the carrier, then tap Steal when it turns green."],
               ["04", "Hold your nerve", "Level at full time means penalties. Practice them as the shooter or the keeper."],
               ["05", "Learn in minutes", "A guided tutorial covers flying, passing, shooting and defending before your first match."],
-              ["06", "Take the cup", "Six clubs and three difficulty levels: Rookie, Club and Elite. Play one match or a full cup run."],
+              ["06", "Take the cup", "Six clubs and four levels: Rookie, Club, Elite and Legend. Play one match, a cup run or a full career."],
             ].map(([n, t, d], i) => (
               <li key={n} className="reveal" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
                 <small>{n}</small>

@@ -52,7 +52,11 @@ export const faqs = [
     a: "A standard match is two halves of about three minutes each. If the score is level at full time, a penalty shootout decides it.",
   },
   {
+    q: "What is new in version 1.3?",
+    a: "Version 1.3 adds the Legend level, tougher Club and Elite rivals, a timed Steal button, named riders with starting lineups, more than a thousand new commentary lines, a hip hop soundtrack, brooms the ball can bounce off, and vibration. It is a free update on the App Store.",
+  },
+  {
     q: "What modes are in the game?",
-    a: "You can play a single match with any of six clubs at Rookie, Club or Elite difficulty, take a club through a cup, learn the controls in a guided tutorial, and practice penalties as either the shooter or the keeper.",
+    a: "You can play a single match with any of six clubs at Rookie, Club, Elite or Legend level, take a club through a cup, play a career from tryouts to the World Championship, learn the controls in a guided tutorial, and practice penalties as either the shooter or the keeper.",
   },
 ];
