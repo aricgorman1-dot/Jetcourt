@@ -24,6 +24,7 @@ export async function GET() {
 
 ## Pages
 - [Home](${site.url}/): overview, new features, gameplay
+- [How to play](${site.url}/how-to-play): rules, scoring, controls, positions, penalties and levels
 - [Updates](${site.url}/updates): news and release notes
 - [Support](${site.url}/support): controls, saves, sharing
 - [Privacy](${site.url}/privacy): privacy policy

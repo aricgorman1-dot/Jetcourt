@@ -16,6 +16,7 @@ export function Header() {
       <nav aria-label="Main">
         <Link href="/#show">What&rsquo;s new</Link>
         <Link href="/#game">The game</Link>
+        <Link href="/how-to-play">How to play</Link>
         <Link href="/#updates">Updates</Link>
         <Link href="/#community">Community</Link>
         <Link href="/support">Support</Link>
@@ -33,6 +34,7 @@ export function Footer() {
         <p>Seven riders. Three gates. One last pass.</p>
       </div>
       <nav aria-label="Footer">
+        <Link href="/how-to-play">How to play</Link>
         <Link href="/updates">Updates</Link>
         <Link href="/support">Support</Link>
         <Link href="/privacy">Privacy</Link>

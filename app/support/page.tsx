@@ -19,7 +19,7 @@ const groups: { title: string; items: [string, string[]][] }[] = [
     title: "Flying and defending",
     items: [
       ["How do I move and win the ball?", ["Steer with your left thumb. Hold Sprint to accelerate and let go to cruise. Fly over a loose ball to pick it up. On defense, steer into the ball carrier to attempt a steal. A hard bump from behind can give the other team a penalty."]],
-      ["How do I pass and shoot?", ["Aim toward a teammate and tap Pass. Tap Lead to throw ahead of a moving rider. Near the gates, aim up or down for a two-point shot or right for the three-point gate, then tap the shoot control."]],
+      ["How do I pass and shoot?", ["Aim toward a teammate and tap Pass. Tap Lead to throw ahead of a moving rider. Near the gates, aim up or down for a two-point shot or right for the three-point gate, then hold Shoot and let go while the marker is in the green."]],
       ["Where can I practice penalties and shootouts?", ["From home, open More. Choose Take shots to attack or Make saves to play keeper. Swipe left, up or right to choose a gate. These drills also let you practice for a shootout, which decides a tied match."]],
       ["How do I fly faster?", ["Hold Sprint while moving to accelerate. Release it to return to normal flight. Earlier flight and camera settings carry over when updating the same installation."]],
     ],
