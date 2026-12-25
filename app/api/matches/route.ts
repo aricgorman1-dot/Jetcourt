@@ -1,16 +1,33 @@
 import { BlobError, BlobServiceNotAvailable, BlobUnknownError, get, put } from "@vercel/blob";
 
 /**
- * Anonymous counts of finished matches from the iPhone game, sent only by players who agreed.
+ * Anonymous totals of how matches go in the iPhone game, sent only by players who agreed.
  * Adds them to one private file per day. Nothing about the phone or the sender is kept.
  * The game keeps its counts after a 4xx or a 503 and drops them after anything else,
  * so answer 503 only when nothing was added.
  */
-const COUNT = /^(match|cup|career)\.(Rookie|Club|Elite|Legend)$/;
+const LEVELS = ["Rookie", "Club", "Elite", "Legend"];
+/** The same list as FACTS in the game's match_counter.gd. A name that is not here is refused. */
+const FACTS = [
+  "won", "lost", "tied", "goals", "rival_goals",
+  // How many of those matches carried the numbers below.
+  "watched", "shots", "saves", "rival_shots", "rival_saves",
+  "steal_tries", "bump_tries", "intercept_tries", "fouls_by", "fouls_on",
+  // How the player's side won the ball or lost it. A bump that wins it can be bump_won and loose_won.
+  "steal_won", "intercept_won", "bump_won", "mate_won", "loose_won", "keeper_saved", "you_blocked", "mate_blocked",
+  "steal_early", "steal_covered", "steal_late", "steal_facing", "bump_missed", "intercept_missed", "ran_past",
+  "lost_pass", "lost_steal", "lost_knock", "lost_block",
+  // Unfinished matches that another one replaced.
+  ...["early", "middle", "late"].flatMap((part) => ["ahead", "level", "behind"].map((stand) => `left_${part}_${stand}`)),
+];
+const COUNTS = new Set(LEVELS.flatMap((level) => [
+  ...["match", "cup", "career"].map((mode) => `${mode}.${level}`),
+  ...FACTS.map((fact) => `${level}.${fact}`),
+]));
 const VERSION = /^\d{1,2}(\.\d{1,3}){1,2}$/;
 /** The most of one kind the game sends at once. */
-const MOST = 999;
-const MAX_BODY = 1024;
+const MOST = 9999;
+const MAX_BODY = 8192;
 const TRIES = 5;
 
 type Counts = Record<string, number>;
@@ -29,7 +46,7 @@ function parse(text: string): { version: string; counts: Counts } | null {
   if (!counts || typeof counts !== "object" || Array.isArray(counts)) return null;
   const entries = Object.entries(counts);
   if (!entries.length) return null;
-  const ok = entries.every(([k, n]) => COUNT.test(k) && Number.isInteger(n) && n >= 1 && n <= MOST);
+  const ok = entries.every(([k, n]) => COUNTS.has(k) && Number.isInteger(n) && n >= 1 && n <= MOST);
   return ok ? { version, counts: counts as Counts } : null;
 }
 
