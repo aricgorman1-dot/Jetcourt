@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MobileMenu from "@/components/MobileMenu";
 import { site } from "@/lib/site";
 
 export function Wordmark() {
@@ -13,7 +14,7 @@ export function Header() {
   return (
     <header className="site-header">
       <Wordmark />
-      <nav aria-label="Main">
+      <nav className="main-nav" aria-label="Main">
         <Link href="/#new">What&rsquo;s new</Link>
         <Link href="/#game">The game</Link>
         <Link href="/how-to-play">How to play</Link>
@@ -23,6 +24,7 @@ export function Header() {
         <Link href="/support">Support</Link>
       </nav>
       <a href={site.appStoreUrl} rel="noopener" className="btn small" aria-label="Out now. Get JetCourt on the App Store."><span>Out now</span></a>
+      <MobileMenu />
     </header>
   );
 }

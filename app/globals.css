@@ -58,11 +58,32 @@ h1 em, h2 em { color: var(--gold); font-style: italic; }
 
 /* Header */
 .site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; gap: 28px; padding: 14px clamp(18px, 5vw, 60px); background: rgba(6,18,34,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.06); }
-.site-header nav { display: flex; gap: 26px; margin-left: auto; }
-.site-header nav a { font-size: .86rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+.site-header .main-nav { display: flex; gap: 26px; margin-left: auto; }
+.site-header .main-nav a { font-size: .86rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
 .site-header a { white-space: nowrap; }
-@media (max-width: 1140px) { .site-header { gap: 18px; } .site-header nav { gap: 15px; } .site-header nav a { font-size: .76rem; letter-spacing: .04em; } }
-.site-header nav a:hover { color: var(--gold); }
+@media (max-width: 1140px) { .site-header { gap: 18px; } .site-header .main-nav { gap: 15px; } .site-header .main-nav a { font-size: .76rem; letter-spacing: .04em; } }
+.site-header .main-nav a:hover { color: var(--gold); }
+
+/* Menu button and panel, for screens where the row of links is hidden */
+.mobile-menu { display: none; }
+.menu-button { position: relative; display: block; width: 44px; height: 44px; margin: -4px -8px -4px 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.menu-button i { position: absolute; left: 9px; top: 21px; width: 26px; height: 3px; background: var(--light); transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .15s; }
+.menu-button i:nth-child(1) { transform: translateY(-8px); }
+.menu-button i:nth-child(3) { transform: translateY(8px); }
+.menu-button[aria-expanded="true"] i { background: var(--gold); }
+.menu-button[aria-expanded="true"] i:nth-child(1) { transform: rotate(45deg); }
+.menu-button[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.menu-button[aria-expanded="true"] i:nth-child(3) { transform: rotate(-45deg); }
+.menu-scrim { position: absolute; inset: 100% 0 auto; height: 100lvh; background: rgba(6,18,34,.7); }
+.menu-panel { position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - 100%); overflow-y: auto; overscroll-behavior: contain; padding: 8px clamp(18px, 5vw, 60px) 24px; background: var(--ink-2); border-bottom: 5px solid var(--gold); }
+.menu-panel ul { list-style: none; margin: 0; padding: 0; }
+.menu-panel a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.menu-pages a { padding: 11px 0; border-bottom: 1px solid var(--line); font: italic 900 1.6rem/1.1 var(--display); text-transform: uppercase; }
+.menu-pages a[aria-current] { color: var(--gold); }
+.menu-panel p { margin: 20px 0 4px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.menu-sections { display: flex; flex-wrap: wrap; column-gap: 26px; }
+.menu-sections a { font-weight: 700; color: var(--muted); }
+
 .wordmark { font: italic 900 1.65rem/1 var(--display); letter-spacing: .01em; text-decoration: none; color: var(--light); }
 .wordmark i { color: var(--gold); }
 .wordmark:hover { color: var(--light); }
@@ -338,7 +359,8 @@ figcaption { margin-top: 10px; font-size: .78rem; font-weight: 700; letter-spaci
   .penalty-board p { font-size: 1.05rem; }
 }
 @media (max-width: 900px) {
-  .site-header nav { display: none; }
+  .site-header .main-nav { display: none; }
+  .mobile-menu { display: block; }
   .site-header .btn { margin-left: auto; }
   .split { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }
@@ -346,6 +368,10 @@ figcaption { margin-top: 10px; font-size: .78rem; font-weight: 700; letter-spaci
   .stats li { padding: 0 16px; }
   .stats strong { font-size: 1.5rem; }
   .site-footer { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+  .site-header { gap: 12px; }
+  .site-header .btn { padding-inline: 14px; }
 }
 @media (max-width: 520px) {
   h1 { font-size: 2.55rem; }
