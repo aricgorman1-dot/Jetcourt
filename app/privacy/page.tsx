@@ -20,7 +20,7 @@ export default function Privacy() {
       <PageHero shot="lock">
         <p className="kicker"><b />JetCourt</p>
         <h1>Privacy <em>policy.</em></h1>
-        <p className="fine">Last updated 23 December 2026 · Need help with the game? See <Link href="/support">player support</Link>.</p>
+        <p className="fine">Last updated 25 December 2026 · Need help with the game? See <Link href="/support">player support</Link>.</p>
       </PageHero>
       <section className="band glass body" data-shot="lock">
       <div className="wrap narrow-wrap prose sheet">
@@ -36,7 +36,9 @@ export default function Privacy() {
 
         <h2 className="sub">The game on iPhone</h2>
         <h3>Playing offline</h3>
-        <p>JetCourt runs on your iPhone without an account. The game does not send us your personal information, track you across apps, show ads or use an analytics service. It does not use your microphone or camera.</p>
+        <p>JetCourt runs on your iPhone without an account, and you can play without a connection. It does not ask for your name, track you across apps or show ads. It does not use your microphone or camera. Newer versions can send us a simple count of finished matches if you agree, described below.</p>
+        <h3>Match counts</h3>
+        <p>Newer versions of JetCourt can count the matches you finish and send that count to our website, at most once a day. The game asks you first, and sends nothing unless you say yes. The count says how many matches, the type (match, cup or career), the level and the app version. It has no name, team name, account, device ID or advertising ID, and nothing that links one send to another. Like any internet request, it shows our web host your IP address and the time it arrived. We do not store your IP address with the counts. Our host may keep it in its own logs for a limited time. We keep daily totals only: matches, and how many counts arrived. To stop sending, in the game, open More, then Settings, and turn off Share match counts. If you don&apos;t see that switch, your version sends nothing.</p>
         <h3>On your iPhone</h3>
         <p>The game keeps your controls, previously saved flight and camera settings, saved matches, cup progress, statistics and tutorial history on your device. Game logs and any diagnostic report you choose to save stay local. A report can include match events and input actions. Review it before sharing it yourself.</p>
         <h3>Goal clips</h3>
@@ -60,7 +62,7 @@ export default function Privacy() {
         <h3>Launch waitlist</h3>
         <p>The waitlist is closed now that JetCourt is out. If you joined it, we store the email address you entered and the date you joined. We use it only to tell you when JetCourt is available. We do not sell it or share it for advertising. The list is stored with our hosting provider, Vercel. To be removed, email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> from that address.</p>
         <h3>Cookies and tracking</h3>
-        <p>This site does not set advertising cookies or use an analytics service. Our hosting provider processes standard request data, such as IP address and browser type, to deliver and protect the site.</p>
+        <p>This site does not set advertising cookies. We count visits with Vercel Web Analytics, from our hosting provider. It uses no cookies and does not follow you to other sites. It shows us totals: which pages were viewed, the site that linked here, the rough location such as country and city, and the type of device and browser. Our hosting provider processes standard request data, such as IP address and browser type, to deliver and protect the site.</p>
         <h3>Links to other services</h3>
         <p>Links to X, Instagram, TikTok, Facebook and the App Store open those services, which handle your information under their own policies.</p>
 
