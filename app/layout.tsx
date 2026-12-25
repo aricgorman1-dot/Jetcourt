@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Saira, Noto_Sans } from "next/font/google";
 import { Header, Footer } from "@/components/Chrome";
 import Reveal from "@/components/Reveal";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <Reveal />
+        <Analytics />
         <noscript><style>{`.reveal,.page-hero-copy>*{opacity:1!important;transform:none!important}`}</style></noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       </body>
